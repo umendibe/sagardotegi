@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#f5eddd"/>
+  <circle cx="400" cy="300" r="230" fill="#efe3cc"/>
+  <g fill="none" stroke="#123b2b" stroke-width="6">
+    <path d="M430 170c44-40 110-52 168-38-12 56-48 100-104 116" fill="#1b5540" stroke="none"/>
+    <path d="M402 470V232c0-26 12-40 30-52 12-8 18-22 16-42h44c-2 22 4 36 18 48 22 18 32 34 32 66v218" fill="#123b2b" stroke="none"/>
+    <rect x="408" y="150" width="64" height="34" rx="6" fill="#c08a2e" stroke="none"/>
+    <rect x="424" y="306" width="86" height="112" rx="8" fill="#faf6ee" stroke="none"/>
+    <path d="M440 344h54M440 362h38" stroke="#c08a2e" stroke-width="5"/>
+  </g>
+  <g fill="#c08a2e">
+    <circle cx="262" cy="420" r="34"/>
+    <circle cx="228" cy="446" r="26"/>
+    <path d="M252 386c4-16 14-26 30-30-2 14-10 24-24 30Z" fill="#1b5540"/>
+    <path d="M262 386c-2 2-4 6-4 10" stroke="#6b4a32" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#123b2b" letter-spacing="8">SAGARDOA</text>
+</svg>

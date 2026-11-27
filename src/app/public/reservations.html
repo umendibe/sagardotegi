@@ -1,0 +1,398 @@
+<section class="border-b border-forest/10 bg-sand/60">
+  <div class="container-page py-10 lg:py-12">
+    <p class="eyebrow">Astigarraga · 1928</p>
+    <h1 class="mt-2 font-display text-3xl font-semibold text-forest sm:text-4xl">{{ i18n.t('res.title') }}</h1>
+    <p class="mt-2 max-w-xl text-sm text-muted">{{ i18n.t('res.subtitle') }}</p>
+  </div>
+</section>
+
+<div class="container-page py-10 lg:py-14">
+  @if (confirmed(); as res) {
+    <!-- CONFIRMATION -->
+    <div class="mx-auto max-w-2xl">
+      <div class="card overflow-hidden">
+        <div class="bg-forest px-6 py-10 text-center text-cream">
+          <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-cream/25 bg-cream/10">
+            <app-icon name="check" class="h-7 w-7 text-cider" />
+          </span>
+          <h2 class="mt-5 font-display text-2xl font-semibold sm:text-3xl">{{ i18n.t('res.confirmTitle') }}</h2>
+          <p class="mx-auto mt-2 max-w-md text-sm text-cream/70">{{ i18n.t('res.confirmSub') }}</p>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-sand/70 px-4 py-3">
+            <span class="text-xs font-semibold tracking-wide text-muted uppercase">{{ i18n.t('res.confirmCode') }}</span>
+            <span class="font-display text-lg font-semibold tracking-wider text-forest">{{ res.code }}</span>
+          </div>
+
+          <dl class="mt-5 divide-y divide-forest/10 text-sm">
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{{ i18n.t('common.date') }}</dt>
+              <dd class="font-semibold text-forest">{{ i18n.formatDate(res.date, { weekday: 'long', day: 'numeric', month: 'long' }) }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{{ i18n.t('common.time') }}</dt>
+              <dd class="font-semibold text-forest">{{ res.time }} h</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{{ i18n.t('common.people') }}</dt>
+              <dd class="font-semibold text-forest">{{ res.people }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{{ i18n.t('common.menu') }}</dt>
+              <dd class="text-right font-semibold text-forest">{{ i18n.l(store.menuById(res.menuId)?.name) }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-3">
+              <dt class="text-muted">{{ i18n.t('common.deposit') }}</dt>
+              <dd class="font-semibold text-forest">{{ i18n.formatMoney(res.deposit) }}</dd>
+            </div>
+          </dl>
+
+          <p class="mt-4 flex items-start gap-2 rounded-xl border border-forest/10 bg-cream px-4 py-3 text-xs leading-relaxed text-muted">
+            <app-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-cider-dark" />
+            <span>
+              {{ i18n.t('res.confirmEmail') }} <strong class="text-forest">{{ res.email }}</strong>.
+              {{ i18n.lang() === 'eu' ? 'Aurrerakina ordaintzeko esteka ere bidaliko dizugu.' : 'También te enviaremos el enlace para pagar el adelanto.' }}
+            </span>
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button" class="btn-primary" (click)="reset()">{{ i18n.t('res.another') }}</button>
+            <a routerLink="/" class="btn-outline">{{ i18n.t('checkout.backHome') }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- STEPS -->
+    <ol class="mb-8 flex items-center gap-2 sm:gap-3" aria-label="Pasos">
+      @for (s of [1, 2, 3]; track s) {
+        <li class="flex flex-1 items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition"
+            [class]="
+              step() === s
+                ? 'bg-forest text-cream'
+                : step() > s
+                  ? 'bg-cider/20 text-cider-dark'
+                  : 'border border-forest/20 text-muted'
+            "
+            [disabled]="s > step()"
+            (click)="s < step() ? step.set(s) : null"
+          >
+            @if (step() > s) {
+              <app-icon name="check" class="h-4 w-4" />
+            } @else {
+              {{ s }}
+            }
+          </button>
+          <span
+            class="hidden text-xs font-semibold sm:block"
+            [class]="step() >= s ? 'text-forest' : 'text-muted'"
+          >
+            {{ i18n.t(s === 1 ? 'res.step1' : s === 2 ? 'res.step2' : 'res.step3') }}
+          </span>
+          @if (s < 3) {
+            <span class="h-px flex-1" [class]="step() > s ? 'bg-cider/50' : 'bg-forest/15'"></span>
+          }
+        </li>
+      }
+    </ol>
+
+    <div class="grid items-start gap-8 lg:grid-cols-[1fr_350px]">
+      <!-- FORM -->
+      <div class="card p-5 sm:p-7">
+        @if (error()) {
+          <div class="mb-5 flex items-start gap-2 rounded-xl border border-brick/20 bg-brick/5 px-4 py-3 text-sm text-brick" role="alert">
+            <app-icon name="alert" class="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{{ error() }}</span>
+          </div>
+        }
+
+        @switch (step()) {
+          @case (1) {
+            <h2 class="font-display text-2xl font-semibold text-forest">{{ i18n.t('res.step1Title') }}</h2>
+            <p class="mt-1.5 text-sm text-muted">{{ i18n.t('res.step1Sub') }}</p>
+
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+              <div>
+                <label class="label" for="res-date">{{ i18n.t('res.dateLabel') }} *</label>
+                <input
+                  id="res-date"
+                  type="date"
+                  class="input"
+                  [min]="today"
+                  [value]="date()"
+                  (change)="setDate($any($event.target).value)"
+                />
+              </div>
+
+              <div>
+                <span class="label">{{ i18n.t('res.peopleLabel') }} *</span>
+                <div class="flex items-center gap-3 rounded-xl border border-forest/15 bg-white px-2 py-1.5">
+                  <button
+                    type="button"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-forest/5 text-forest transition hover:bg-forest/10"
+                    (click)="setPeople(people() - 1)"
+                    [attr.aria-label]="i18n.t('common.delete')"
+                  >
+                    <app-icon name="minus" class="h-4 w-4" />
+                  </button>
+                  <span class="flex-1 text-center text-lg font-semibold text-forest">{{ people() }}</span>
+                  <button
+                    type="button"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg bg-forest text-cream transition hover:bg-forest-light"
+                    (click)="setPeople(people() + 1)"
+                    aria-label="Añadir persona"
+                  >
+                    <app-icon name="plus" class="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label class="label" for="res-lang">{{ i18n.t('common.language') }}</label>
+              <select id="res-lang" class="select" [value]="language()" (change)="language.set($any($event.target).value)">
+                @for (lang of languages; track lang.code) {
+                  <option [value]="lang.code">{{ lang.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between">
+                <span class="label mb-0">{{ i18n.t('res.timeLabel') }} *</span>
+                @if (openDay()) {
+                  <span class="text-[11px] text-muted">
+                    {{ remaining() }} {{ i18n.t('res.available') }} · {{ people() }} {{ i18n.t('common.peopleShort') }}
+                  </span>
+                }
+              </div>
+
+              @if (!openDay()) {
+                <div class="mt-2 rounded-xl border border-forest/10 bg-sand/60 px-4 py-3 text-sm text-muted">
+                  {{ i18n.t('res.hoursNote') }}
+                </div>
+              } @else {
+                <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  @for (slot of slots(); track slot.time) {
+                    @let left = slot.capacity - slot.booked;
+                    <button
+                      type="button"
+                      class="rounded-xl border px-3 py-2.5 text-left transition"
+                      [class]="
+                        time() === slot.time
+                          ? 'border-forest bg-forest text-cream shadow-soft'
+                          : left < people()
+                            ? 'cursor-not-allowed border-forest/10 bg-forest/[0.03] text-muted/60'
+                            : 'border-forest/15 bg-white text-forest hover:border-cider hover:bg-cider/5'
+                      "
+                      [disabled]="left < people()"
+                      (click)="pickTime(slot.time, left)"
+                    >
+                      <span class="block text-sm font-bold">{{ slot.time }}</span>
+                      <span class="block text-[10px]" [class]="time() === slot.time ? 'text-cream/70' : 'text-muted'">
+                        @if (left < people()) {
+                          {{ i18n.t('res.slotFull') }}
+                        } @else {
+                          {{ left }} {{ i18n.t('res.available') }}
+                        }
+                      </span>
+                    </button>
+                  }
+                </div>
+                <p class="mt-3 flex items-center gap-1.5 text-[11px] text-muted">
+                  <app-icon name="clock" class="h-3.5 w-3.5" />
+                  {{ i18n.t('res.hoursNote') }}
+                </p>
+              }
+            </div>
+
+            <div class="mt-6 rounded-xl bg-sand/50 px-4 py-3 text-xs text-muted">
+              {{ i18n.t('res.guestsInfo') }}
+            </div>
+
+            <div class="mt-7 flex justify-end">
+              <button type="button" class="btn-primary" (click)="next()" [disabled]="!openDay() || !time()">
+                {{ i18n.t('common.continue') }}
+                <app-icon name="arrow-right" class="h-4 w-4" />
+              </button>
+            </div>
+          }
+
+          @case (2) {
+            <h2 class="font-display text-2xl font-semibold text-forest">{{ i18n.t('res.step2Title') }}</h2>
+            <p class="mt-1.5 text-sm text-muted">{{ i18n.t('res.step2Sub') }}</p>
+
+            <div class="mt-6 space-y-3">
+              @for (menu of store.menus(); track menu.id) {
+                <button
+                  type="button"
+                  class="flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition"
+                  [class]="
+                    menuId() === menu.id
+                      ? 'border-forest bg-forest/[0.04] ring-1 ring-forest/20'
+                      : 'border-forest/12 bg-white hover:border-cider/50'
+                  "
+                  (click)="selectMenu(menu.id)"
+                >
+                  <span
+                    class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+                    [class]="menuId() === menu.id ? 'border-forest bg-forest text-cream' : 'border-forest/25'"
+                  >
+                    @if (menuId() === menu.id) {
+                      <app-icon name="check" class="h-3 w-3" />
+                    }
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="flex flex-wrap items-center gap-2">
+                      <span class="font-semibold text-forest">{{ i18n.l(menu.name) }}</span>
+                      @if (menu.badge) {
+                        <span class="badge-cider">{{ i18n.l(menu.badge) }}</span>
+                      }
+                    </span>
+                    <span class="mt-1 block text-xs leading-relaxed text-muted">{{ i18n.l(menu.description) }}</span>
+                    <span class="mt-1 block text-[11px] text-muted">
+                      {{ i18n.t('common.from') }} {{ menu.minPeople }} {{ i18n.t('common.peopleShort') }}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-right">
+                    <span class="block font-display text-lg font-semibold text-forest">{{ i18n.formatMoney(menu.price) }}</span>
+                    <span class="text-[10px] text-muted">{{ i18n.t('common.perPerson') }}</span>
+                  </span>
+                </button>
+              }
+            </div>
+
+            <div class="mt-7 flex items-center justify-between">
+              <button type="button" class="btn-ghost" (click)="back()">
+                <app-icon name="arrow-left" class="h-4 w-4" />
+                {{ i18n.t('common.back') }}
+              </button>
+              <button type="button" class="btn-primary" (click)="next()">
+                {{ i18n.t('common.continue') }}
+                <app-icon name="arrow-right" class="h-4 w-4" />
+              </button>
+            </div>
+          }
+
+          @case (3) {
+            <h2 class="font-display text-2xl font-semibold text-forest">{{ i18n.t('res.step3Title') }}</h2>
+            <p class="mt-1.5 text-sm text-muted">{{ i18n.t('res.step3Sub') }}</p>
+
+            @if (!auth.isLoggedIn()) {
+              <div class="mt-5 rounded-2xl border border-cider/30 bg-cider/10 p-4">
+                <p class="flex items-start gap-2 text-sm font-medium text-cider-dark">
+                  <app-icon name="lock" class="mt-0.5 h-4 w-4 shrink-0" />
+                  {{ i18n.t('res.loginRequired') }}
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a routerLink="/login" [queryParams]="{ redirect: '/reservas' }" class="btn-primary btn-sm">
+                    {{ i18n.t('res.loginCta') }}
+                  </a>
+                  <button type="button" class="btn-outline btn-sm" (click)="demoLogin()">
+                    {{ i18n.t('res.demoLogin') }}
+                  </button>
+                </div>
+              </div>
+            }
+
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="label" for="res-name">{{ i18n.t('common.name') }} *</label>
+                <input id="res-name" class="input" type="text" [(ngModel)]="contact.name" autocomplete="name" placeholder="Amaia Etxeberria" />
+              </div>
+              <div>
+                <label class="label" for="res-email">{{ i18n.t('common.email') }} *</label>
+                <input id="res-email" class="input" type="email" [(ngModel)]="contact.email" autocomplete="email" placeholder="amaia@email.eus" />
+              </div>
+              <div>
+                <label class="label" for="res-phone">{{ i18n.t('common.phone') }} *</label>
+                <input id="res-phone" class="input" type="tel" [(ngModel)]="contact.phone" autocomplete="tel" placeholder="+34 600 00 00 00" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="label" for="res-notes">{{ i18n.t('res.notesLabel') }}</label>
+                <textarea id="res-notes" class="input min-h-24" [(ngModel)]="contact.notes" [placeholder]="i18n.t('res.notesPlaceholder')"></textarea>
+              </div>
+            </div>
+
+            <label class="mt-5 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted">
+              <input
+                type="checkbox"
+                class="mt-0.5 h-4 w-4 rounded border-forest/30 accent-forest"
+                [(ngModel)]="acceptedTerms"
+              />
+              <span>{{ i18n.t('login.terms') }}</span>
+            </label>
+
+            <div class="mt-4 flex items-start gap-2 rounded-xl bg-sand/50 px-4 py-3 text-xs leading-relaxed text-muted">
+              <app-icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-cider-dark" />
+              <span>{{ i18n.t('res.depositInfo') }}</span>
+            </div>
+
+            <div class="mt-7 flex items-center justify-between">
+              <button type="button" class="btn-ghost" (click)="back()">
+                <app-icon name="arrow-left" class="h-4 w-4" />
+                {{ i18n.t('common.back') }}
+              </button>
+              <button type="button" class="btn-cider" (click)="submit()">
+                <app-icon name="lock" class="h-4 w-4" />
+                {{ i18n.t('common.book') }} · {{ i18n.formatMoney(deposit()) }}
+              </button>
+            </div>
+          }
+        }
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="lg:sticky lg:top-28">
+        <div class="card overflow-hidden">
+          <div class="bg-forest px-5 py-4 text-cream">
+            <p class="text-[10px] font-bold tracking-[0.2em] text-cider uppercase">{{ i18n.lang() === 'eu' ? 'Laburpena' : 'Resumen' }}</p>
+            <h2 class="mt-1 font-display text-lg">{{ i18n.t('res.summary') }}</h2>
+          </div>
+          <div class="space-y-3 px-5 py-4 text-sm">
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-muted">{{ i18n.t('common.date') }}</span>
+              <span class="text-right font-semibold text-forest">{{ date() ? i18n.formatDate(date(), { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-muted">{{ i18n.t('common.time') }}</span>
+              <span class="font-semibold text-forest">{{ time() || '—' }} h</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-muted">{{ i18n.t('common.people') }}</span>
+              <span class="font-semibold text-forest">{{ people() }}</span>
+            </div>
+            <div class="flex items-start justify-between gap-3 border-t border-forest/10 pt-3">
+              <span class="text-muted">{{ i18n.t('common.menu') }}</span>
+              <span class="text-right font-semibold text-forest">{{ menu() ? i18n.l(menu()!.name) : '—' }}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 border-t border-forest/10 bg-sand/40 px-5 py-4 text-sm">
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span>{{ people() }} × {{ i18n.formatMoney(menu()?.price ?? 0) }}</span>
+              <span>{{ i18n.formatMoney(totalPrice()) }}</span>
+            </div>
+            <div class="flex items-center justify-between font-semibold text-forest">
+              <span>{{ i18n.t('common.deposit') }}</span>
+              <span class="font-display text-xl">{{ i18n.formatMoney(deposit()) }}</span>
+            </div>
+            <p class="text-[11px] text-muted">{{ i18n.t('res.depositNote') }} {{ i18n.formatMoney(rest()) }}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-forest/10 bg-white p-4">
+          <p class="flex items-center gap-2 text-[11px] font-semibold text-forest">
+            <app-icon name="lock" class="h-3.5 w-3.5 text-cider-dark" />
+            {{ i18n.t('res.trust') }}
+          </p>
+          <p class="mt-2 text-[11px] leading-relaxed text-muted">{{ i18n.t('res.depositInfo') }}</p>
+        </div>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,194 @@
+<div class="mx-auto max-w-[1400px]">
+  <!-- HEADER -->
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-[11px] font-bold tracking-[0.16em] text-cider-dark uppercase">{{ todayLabel }}</p>
+      <h1 class="mt-1 font-display text-2xl font-semibold text-forest sm:text-3xl">
+        {{ i18n.t('admin.hello') }}, {{ auth.user()?.name?.split(' ')[0] }}
+      </h1>
+      <p class="mt-1 text-sm text-muted">{{ i18n.t('admin.hello') }}! {{ i18n.lang() === 'eu' ? 'Hau da gaurko egoera.' : 'Este es el estado de hoy.' }}</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a routerLink="/admin/reservas" class="btn-primary btn-sm">
+        <app-icon name="calendar" class="h-4 w-4" />
+        {{ i18n.t('admin.viewReservations') }}
+      </a>
+      <a routerLink="/admin/notificaciones" class="btn-outline btn-sm">
+        <app-icon name="bell" class="h-4 w-4" />
+        {{ i18n.t('admin.notifications') }}
+        @if (store.unreadCount() > 0) {
+          <span class="rounded-full bg-brick px-1.5 text-[9px] font-bold text-white">{{ store.unreadCount() }}</span>
+        }
+      </a>
+    </div>
+  </div>
+
+  <!-- KPIS -->
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    @for (kpi of kpis(); track kpi.label) {
+      <article class="rounded-2xl border border-forest/10 bg-white p-4 shadow-sm">
+        <div class="flex items-start justify-between">
+          <p class="text-[11px] font-semibold text-muted">{{ i18n.t(kpi.label) }}</p>
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg" [class]="kpi.tone">
+            <app-icon [name]="kpi.icon" class="h-4 w-4" />
+          </span>
+        </div>
+        <p class="mt-2 font-display text-3xl font-semibold text-forest">{{ kpi.value }}</p>
+        <p class="mt-1 text-[10px] text-muted">{{ kpi.sub }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="mt-5 grid gap-5 xl:grid-cols-[1.55fr_1fr]">
+    <!-- PENDING -->
+    <section class="rounded-2xl border border-forest/10 bg-white shadow-sm">
+      <div class="flex items-center justify-between gap-3 border-b border-forest/10 px-5 py-4">
+        <div>
+          <h2 class="font-display text-lg font-semibold text-forest">{{ i18n.t('admin.pendingTitle') }}</h2>
+          <p class="text-[11px] text-muted">{{ store.pendingCount() }} {{ i18n.lang() === 'eu' ? 'erreserba zain' : 'reservas pendientes' }}</p>
+        </div>
+        <a routerLink="/admin/reservas" class="text-xs font-semibold text-cider-dark hover:underline">{{ i18n.t('admin.viewAll') }}</a>
+      </div>
+
+      @if (pending().length === 0) {
+        <p class="px-5 py-10 text-center text-sm text-muted">{{ i18n.t('admin.noPending') }}</p>
+      } @else {
+        <ul class="divide-y divide-forest/10">
+          @for (res of pending(); track res.id) {
+            <li class="flex flex-wrap items-center gap-4 px-5 py-3.5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-[11px] font-bold text-forest">
+                {{ res.name.charAt(0) }}
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-semibold text-forest">{{ res.name }}</p>
+                <p class="mt-0.5 text-[11px] text-muted">
+                  {{ i18n.formatDate(res.date, { day: 'numeric', month: 'short' }) }} · {{ res.time }} · {{ res.people }} {{ i18n.t('common.peopleShort') }}
+                </p>
+              </div>
+              <span class="hidden text-right text-[11px] text-muted sm:block">
+                {{ i18n.l(store.menuById(res.menuId)?.name) }}<br />
+                <span class="font-semibold text-forest">{{ i18n.formatMoney(res.deposit) }}</span>
+              </span>
+              <div class="flex gap-1.5">
+                <button
+                  type="button"
+                  class="flex h-8 w-8 items-center justify-center rounded-full bg-forest text-cream transition hover:bg-forest-light"
+                  (click)="accept(res)"
+                  [attr.aria-label]="i18n.t('admin.accept')"
+                >
+                  <app-icon name="check" class="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  class="flex h-8 w-8 items-center justify-center rounded-full border border-brick/25 text-brick transition hover:bg-brick/5"
+                  (click)="deny(res)"
+                  [attr.aria-label]="i18n.t('admin.deny')"
+                >
+                  <app-icon name="x" class="h-4 w-4" />
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <div class="space-y-5">
+      <!-- TODAY SERVICES -->
+      <section class="rounded-2xl border border-forest/10 bg-forest p-5 text-cream shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-semibold">{{ i18n.t('admin.todayServices') }}</h2>
+          <span class="badge bg-cream/10 text-cream/80">{{ store.weekendPeople() }} {{ i18n.t('common.peopleShort') }}</span>
+        </div>
+        <div class="mt-4 space-y-4">
+          @for (service of services(); track service.key) {
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">{{ i18n.t(service.key) }}</span>
+                <span class="text-cream/60">{{ service.people }} / 64</span>
+              </div>
+              <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-cream/15">
+                <div class="h-full rounded-full bg-cider transition-all" [style.width.%]="service.pct"></div>
+              </div>
+            </div>
+          }
+        </div>
+        <p class="mt-4 border-t border-cream/10 pt-3 text-[10px] text-cream/50">
+          {{ i18n.t('admin.occupancy') }} · {{ i18n.t('admin.booked') }}
+        </p>
+      </section>
+
+      <!-- LOW STOCK -->
+      <section class="rounded-2xl border border-forest/10 bg-white p-5 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg font-semibold text-forest">{{ i18n.t('admin.lowStock') }}</h2>
+            <p class="text-[11px] text-muted">{{ i18n.t('admin.lowStockSub') }}</p>
+          </div>
+          <a routerLink="/admin/productos" class="text-xs font-semibold text-cider-dark hover:underline">{{ i18n.t('admin.viewAll') }}</a>
+        </div>
+        <ul class="mt-3 space-y-2.5">
+          @for (product of lowStock(); track product.id) {
+            <li class="flex items-center gap-3">
+              <img [src]="product.image" alt="" class="h-9 w-9 rounded-lg bg-cream object-cover" />
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-xs font-semibold text-forest">{{ i18n.l(product.name) }}</p>
+                <p class="text-[10px] text-muted">{{ i18n.formatMoney(product.price) }}</p>
+              </div>
+              <span class="badge" [class]="product.stock === 0 ? 'badge-brick' : 'badge-cider'">
+                {{ product.stock }} {{ i18n.t('common.units') }}
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="rounded-2xl border border-forest/10 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-semibold text-forest">{{ i18n.t('admin.notifications') }}</h2>
+          <a routerLink="/admin/notificaciones" class="text-xs font-semibold text-cider-dark hover:underline">{{ i18n.t('admin.viewAll') }}</a>
+        </div>
+        <ul class="mt-3 space-y-3">
+          @for (notif of notifications(); track notif.id) {
+            <li class="flex gap-3">
+              <span
+                class="mt-1 h-2 w-2 shrink-0 rounded-full"
+                [class]="notif.read ? 'bg-forest/15' : 'bg-cider'"
+              ></span>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-semibold" [class]="notif.read ? 'text-muted' : 'text-forest'">{{ i18n.l(notif.title) }}</p>
+                <p class="mt-0.5 line-clamp-2 text-[11px] text-muted">{{ i18n.l(notif.message) }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- WEEK CHART -->
+  <section class="mt-5 rounded-2xl border border-forest/10 bg-white p-5 shadow-sm">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 class="font-display text-lg font-semibold text-forest">{{ i18n.t('admin.weekOccupation') }}</h2>
+        <p class="text-[11px] text-muted">{{ i18n.lang() === 'eu' ? 'Pertsonak eguneko, aste honetan' : 'Personas por día, esta semana' }}</p>
+      </div>
+      <span class="text-[11px] text-muted">{{ i18n.t('admin.kpiPeople') }}: <strong class="text-forest">{{ store.weekendPeople() }}</strong></span>
+    </div>
+
+    <div class="mt-6 flex h-40 items-end gap-2 sm:gap-4">
+      @for (day of week(); track day.key) {
+        <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+          <span class="text-[10px] font-semibold" [class]="day.people === 0 ? 'text-muted/50' : 'text-forest'">{{ day.people }}</span>
+          <div
+            class="w-full max-w-14 rounded-t-lg transition-all"
+            [class]="day.isToday ? 'bg-cider' : 'bg-forest/20'"
+            [style.height.%]="day.height"
+          ></div>
+          <span class="text-[10px] capitalize" [class]="day.isToday ? 'font-bold text-forest' : 'text-muted'">{{ day.label }}</span>
+        </div>
+      }
+    </div>
+  </section>
+</div>

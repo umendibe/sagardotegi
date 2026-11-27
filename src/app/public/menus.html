@@ -1,0 +1,80 @@
+<section class="border-b border-forest/10 bg-sand/60">
+  <div class="container-page py-10 lg:py-14">
+    <p class="eyebrow">{{ i18n.t('home.menusEyebrow') }}</p>
+    <h1 class="mt-2 font-display text-3xl font-semibold text-forest sm:text-4xl">{{ i18n.t('menus.title') }}</h1>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{{ i18n.t('menus.subtitle') }}</p>
+  </div>
+</section>
+
+<div class="container-page py-10 lg:py-14">
+  <div class="grid gap-6 lg:grid-cols-2">
+    @for (menu of store.menus(); track menu.id) {
+      <article class="card flex flex-col overflow-hidden">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-forest/10 bg-cream/60 px-6 py-5">
+          <div>
+            @if (menu.badge) {
+              <span class="badge-cider">{{ i18n.l(menu.badge) }}</span>
+            }
+            <h2 class="mt-2 font-display text-2xl font-semibold text-forest">{{ i18n.l(menu.name) }}</h2>
+            <p class="mt-1.5 max-w-md text-sm leading-relaxed text-muted">{{ i18n.l(menu.description) }}</p>
+          </div>
+          <div class="shrink-0 text-right">
+            <p class="font-display text-3xl font-semibold text-forest">{{ i18n.formatMoney(menu.price) }}</p>
+            <p class="text-[11px] text-muted">{{ i18n.t('common.perPerson') }}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-1 flex-col p-6">
+          <p class="text-[11px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('menus.includes') }}</p>
+          <ul class="mt-3 grid gap-2 text-sm text-ink/75 sm:grid-cols-2">
+            @for (item of menu.items; track item.eu) {
+              <li class="flex gap-2">
+                <app-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-cider-dark" />
+                {{ i18n.l(item) }}
+              </li>
+            }
+          </ul>
+
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            @for (audience of menu.audience; track audience.eu) {
+              <span class="badge-forest">{{ i18n.l(audience) }}</span>
+            }
+            <span class="badge-muted">{{ menu.minPeople }}+ {{ i18n.t('common.peopleShort') }}</span>
+          </div>
+
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-forest/10 pt-5">
+            <p class="flex items-center gap-1.5 text-[11px] text-muted">
+              <app-icon name="info" class="h-3.5 w-3.5" />
+              {{ i18n.t('menus.deposit') }}
+            </p>
+            <a [routerLink]="['/reservas']" [queryParams]="{ menu: menu.id }" class="btn-primary btn-sm">
+              {{ i18n.t('menus.reserve') }}
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="mt-8 flex items-start gap-3 rounded-2xl border border-forest/10 bg-white px-5 py-4 text-sm text-muted">
+    <app-icon name="leaf" class="mt-0.5 h-5 w-5 shrink-0 text-cider-dark" />
+    <p>{{ i18n.t('menus.note') }}</p>
+  </div>
+
+  <!-- GROUPS CTA -->
+  <div class="relative mt-12 overflow-hidden rounded-[1.75rem] bg-forest px-6 py-10 text-cream sm:px-10">
+    <div class="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full border border-cream/10"></div>
+    <div class="pointer-events-none absolute -right-20 -bottom-24 h-72 w-72 rounded-full border border-cream/10"></div>
+    <div class="relative grid items-center gap-6 md:grid-cols-[1.4fr_1fr]">
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.2em] text-cider uppercase">{{ i18n.t('home.trust2') }}</p>
+        <h2 class="mt-2 font-display text-2xl font-semibold sm:text-3xl">{{ i18n.t('menus.groupsTitle') }}</h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-cream/70">{{ i18n.t('menus.groupsSub') }}</p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a routerLink="/eventos" class="btn-cider">{{ i18n.t('menus.groupsCta') }}</a>
+        <a routerLink="/reservas" class="btn border border-cream/25 text-cream hover:bg-cream/10">{{ i18n.t('common.reserve') }}</a>
+      </div>
+    </div>
+  </div>
+</div>

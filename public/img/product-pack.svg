@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1100" width="920" height="1100">
+  
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#fdf9f0"/>
+      <stop offset="65%" stop-color="#f4ead8"/>
+      <stop offset="100%" stop-color="#eadcc2"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d3327"/>
+      <stop offset="35%" stop-color="#1b5540"/>
+      <stop offset="70%" stop-color="#123b2b"/>
+      <stop offset="100%" stop-color="#0a2a20"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a5a12"/>
+      <stop offset="40%" stop-color="#c08a2e"/>
+      <stop offset="75%" stop-color="#a9721c"/>
+      <stop offset="100%" stop-color="#7d5010"/>
+    </linearGradient>
+    <linearGradient id="brown" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3c2a1a"/>
+      <stop offset="45%" stop-color="#6b4a32"/>
+      <stop offset="100%" stop-color="#332214"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9a64a"/>
+      <stop offset="100%" stop-color="#a9721c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="1100" fill="url(#bg)"/>
+  <circle cx="460" cy="520" r="360" fill="none" stroke="#123b2b" stroke-opacity="0.06" stroke-width="2"/>
+  <ellipse cx="460" cy="990" rx="290" ry="30" fill="#123b2b" opacity="0.12"/>
+  <g transform="translate(-120 -10) scale(0.72)">
+    <path d="M405 250 h110 v100 c0 36 85 60 85 150 v440 c0 34 -24 56 -58 56 H378 c-34 0 -58 -22 -58 -56 V500 c0 -90 85 -114 85 -150 Z" fill="url(#glass)"/>
+    <rect x="396" y="206" width="128" height="46" rx="7" fill="url(#gold)"/>
+    
+    <g>
+      <rect x="345" y="600" width="230" height="230" rx="10" fill="#fbf7ee" stroke="#d8c8a8" stroke-width="1.5"/>
+      <rect x="357" y="612" width="206" height="206" rx="6" fill="none" stroke="#123b2b" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="460" y="644" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="4.5" fill="#123b2b">ASTIGARRAGA</text>
+      <line x1="408" y1="656" x2="512" y2="656" stroke="#c08a2e" stroke-width="1.2"/>
+      <text x="460" y="696" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic" fill="#123b2b">Sagardo naturala</text>
+      <text x="460" y="722" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" letter-spacing="2.6" fill="#6f675c">SAGARDO NATURALA</text>
+      <g transform="translate(447 740) scale(0.55)">
+        <path d="M24 12c-3-3-8-4-11-1-4 4-3 11 1 17 2 3 4.5 6 7 6 2 0 2.5-1 5-1s3 1 5 1c2.5 0 4.8-3 7-6 4-6 5-13 1-17-3-3-8-2-11 1-1.2 1.2-2.8 1.2-4 0Z" fill="#c08a2e"/>
+        <path d="M24 12c0-4 2-7 5-8" fill="none" stroke="#123b2b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text x="460" y="804" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#123b2b">75 cl</text>
+    </g>
+  
+  </g>
+  <g transform="translate(340 -40) scale(0.8)">
+    <path d="M405 250 h110 v100 c0 36 85 60 85 150 v440 c0 34 -24 56 -58 56 H378 c-34 0 -58 -22 -58 -56 V500 c0 -90 85 -114 85 -150 Z" fill="url(#glass)"/>
+    <rect x="396" y="206" width="128" height="46" rx="7" fill="url(#gold)"/>
+    
+    <g>
+      <rect x="345" y="600" width="230" height="230" rx="10" fill="#fbf7ee" stroke="#d8c8a8" stroke-width="1.5"/>
+      <rect x="357" y="612" width="206" height="206" rx="6" fill="none" stroke="#123b2b" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="460" y="644" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="4.5" fill="#123b2b">ASTIGARRAGA</text>
+      <line x1="408" y1="656" x2="512" y2="656" stroke="#c08a2e" stroke-width="1.2"/>
+      <text x="460" y="696" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic" fill="#123b2b">Sagardo naturala</text>
+      <text x="460" y="722" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" letter-spacing="2.6" fill="#6f675c">SAGARDO NATURALA</text>
+      <g transform="translate(447 740) scale(0.55)">
+        <path d="M24 12c-3-3-8-4-11-1-4 4-3 11 1 17 2 3 4.5 6 7 6 2 0 2.5-1 5-1s3 1 5 1c2.5 0 4.8-3 7-6 4-6 5-13 1-17-3-3-8-2-11 1-1.2 1.2-2.8 1.2-4 0Z" fill="#c08a2e"/>
+        <path d="M24 12c0-4 2-7 5-8" fill="none" stroke="#123b2b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text x="460" y="804" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#123b2b">75 cl</text>
+    </g>
+  
+  </g>
+  <g transform="translate(780 30) scale(0.62)">
+    <path d="M405 250 h110 v100 c0 36 85 60 85 150 v440 c0 34 -24 56 -58 56 H378 c-34 0 -58 -22 -58 -56 V500 c0 -90 85 -114 85 -150 Z" fill="url(#glass)"/>
+    <rect x="396" y="206" width="128" height="46" rx="7" fill="url(#gold)"/>
+    
+    <g>
+      <rect x="345" y="600" width="230" height="230" rx="10" fill="#fbf7ee" stroke="#d8c8a8" stroke-width="1.5"/>
+      <rect x="357" y="612" width="206" height="206" rx="6" fill="none" stroke="#123b2b" stroke-opacity="0.28" stroke-width="1"/>
+      <text x="460" y="644" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="4.5" fill="#123b2b">ASTIGARRAGA</text>
+      <line x1="408" y1="656" x2="512" y2="656" stroke="#c08a2e" stroke-width="1.2"/>
+      <text x="460" y="696" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-style="italic" fill="#123b2b">Sagardo naturala</text>
+      <text x="460" y="722" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10.5" letter-spacing="2.6" fill="#6f675c">SAGARDO NATURALA</text>
+      <g transform="translate(447 740) scale(0.55)">
+        <path d="M24 12c-3-3-8-4-11-1-4 4-3 11 1 17 2 3 4.5 6 7 6 2 0 2.5-1 5-1s3 1 5 1c2.5 0 4.8-3 7-6 4-6 5-13 1-17-3-3-8-2-11 1-1.2 1.2-2.8 1.2-4 0Z" fill="#c08a2e"/>
+        <path d="M24 12c0-4 2-7 5-8" fill="none" stroke="#123b2b" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text x="460" y="804" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2" fill="#123b2b">75 cl</text>
+    </g>
+  
+  </g>
+  <g transform="translate(0 0)">
+    <rect x="215" y="830" width="490" height="120" rx="10" fill="#8a5f35"/>
+    <rect x="215" y="830" width="490" height="22" fill="#a97b4b"/>
+    <rect x="240" y="860" width="440" height="12" fill="#6b4a32" opacity="0.6"/>
+    <rect x="240" y="895" width="440" height="12" fill="#6b4a32" opacity="0.6"/>
+    <rect x="330" y="918" width="260" height="58" rx="6" fill="#fbf7ee" stroke="#d8c8a8"/>
+    <text x="460" y="942" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#123b2b">ASTIGARRAGA</text>
+    <text x="460" y="962" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#6f675c">PACK 3 BOTILA + 2 EDALONTZI</text>
+  </g>
+  <g transform="translate(560 700)">
+    <path d="M10 40 h120 l-10 190 c-1 16 -12 28 -28 28 H48 c-16 0 -27-12 -28-28 Z" fill="#fbf7ee" fill-opacity="0.45" stroke="#123b2b" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="70" y="120" width="46" height="100" rx="4" fill="#e9c46a" opacity="0.55"/>
+  </g>
+  <text x="460" y="1070" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="5" fill="#123b2b" opacity="0.35">SAGARDOTEGIA ASTIGARRAGA</text>
+</svg>

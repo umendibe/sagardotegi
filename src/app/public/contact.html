@@ -1,0 +1,175 @@
+<section class="border-b border-forest/10 bg-sand/60">
+  <div class="container-page py-10 lg:py-14">
+    <p class="eyebrow">{{ i18n.t('nav.contact') }}</p>
+    <h1 class="mt-2 font-display text-3xl font-semibold text-forest sm:text-4xl">{{ i18n.t('contact.title') }}</h1>
+    <p class="mt-3 max-w-xl text-sm text-muted">{{ i18n.t('contact.subtitle') }}</p>
+  </div>
+</section>
+
+<div class="container-page py-10 lg:py-14">
+  <div class="grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+    <!-- INFO -->
+    <div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <a href="tel:+34688123456" class="card flex items-start gap-3 p-4 transition hover:border-cider/40">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
+            <app-icon name="phone" class="h-5 w-5" />
+          </span>
+          <span>
+            <span class="block text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.call') }}</span>
+            <span class="mt-0.5 block text-sm font-semibold text-forest">+34 688 12 34 56</span>
+          </span>
+        </a>
+        <a href="mailto:kaixo@sagardotegia.eus" class="card flex items-start gap-3 p-4 transition hover:border-cider/40">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
+            <app-icon name="mail" class="h-5 w-5" />
+          </span>
+          <span>
+            <span class="block text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.write') }}</span>
+            <span class="mt-0.5 block text-sm font-semibold text-forest">kaixo@sagardotegia.eus</span>
+          </span>
+        </a>
+        <a
+          href="https://wa.me/34688123456"
+          target="_blank"
+          rel="noopener"
+          class="card flex items-start gap-3 p-4 transition hover:border-cider/40"
+        >
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
+            <app-icon name="whatsapp" class="h-5 w-5" />
+          </span>
+          <span>
+            <span class="block text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.whatsapp') }}</span>
+            <span class="mt-0.5 block text-sm font-semibold text-forest">+34 688 12 34 56</span>
+          </span>
+        </a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener"
+          class="card flex items-start gap-3 p-4 transition hover:border-cider/40"
+        >
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest/5 text-forest">
+            <app-icon name="instagram" class="h-5 w-5" />
+          </span>
+          <span>
+            <span class="block text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.instagram') }}</span>
+            <span class="mt-0.5 block text-sm font-semibold text-forest">@sagardotegia</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-forest/10 bg-white p-5">
+        <div class="flex items-start gap-3">
+          <app-icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-cider-dark" />
+          <div>
+            <p class="text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.address') }}</p>
+            <p class="mt-1 text-sm font-semibold text-forest">Erribera kalea 14</p>
+            <p class="text-sm text-muted">20115 Astigarraga, Gipuzkoa</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 border-t border-forest/10 pt-4">
+          <span class="badge-forest">
+            <app-icon name="truck" class="h-3 w-3" />
+            {{ i18n.t('contact.parking') }}
+          </span>
+          <span class="badge-forest">
+            <app-icon name="user" class="h-3 w-3" />
+            {{ i18n.t('contact.access') }}
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-forest/10 bg-white p-5">
+        <div class="flex items-start gap-3">
+          <app-icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-cider-dark" />
+          <div class="w-full">
+            <p class="text-[10px] font-bold tracking-[0.14em] text-muted uppercase">{{ i18n.t('contact.hours') }}</p>
+            <dl class="mt-2 space-y-2 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="text-forest">Osteguna – Igandea</dt>
+                <dd class="text-right text-muted">13:00 – 15:30<br />20:30 – 23:00</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-forest">Astelehena – Asteazkena</dt>
+                <dd class="text-muted">{{ i18n.t('contact.byAppointment') }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="relative mt-4 overflow-hidden rounded-2xl border border-forest/10 bg-sand/60">
+        <iframe
+          title="Sagardotegia Astigarraga mapa"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-1.9650%2C43.3020%2C-1.9300%2C43.3220&amp;layer=mapnik&amp;marker=43.3116%2C-1.9479"
+          class="h-64 w-full border-0 opacity-95"
+          loading="lazy"
+        ></iframe>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-forest/10 bg-white px-4 py-3">
+          <p class="text-xs font-semibold text-forest">Erribera 14 · Astigarraga</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&amp;query=Sagardotegia+Astigarraga"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 text-xs font-semibold text-cider-dark hover:underline"
+          >
+            {{ i18n.t('contact.mapCta') }}
+            <app-icon name="external" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <section class="card p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-forest">{{ i18n.t('contact.formTitle') }}</h2>
+      <p class="mt-1.5 text-sm text-muted">{{ i18n.t('contact.formSub') }}</p>
+
+      @if (submitted()) {
+        <div class="mt-5 flex items-start gap-2 rounded-xl border border-forest/15 bg-forest/5 px-4 py-3 text-sm text-forest">
+          <app-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-cider-dark" />
+          {{ i18n.t('contact.sent') }}
+        </div>
+      }
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="co-name2">{{ i18n.t('common.name') }} *</label>
+          <input id="co-name2" class="input" type="text" [(ngModel)]="form.name" autocomplete="name" />
+        </div>
+        <div>
+          <label class="label" for="co-email2">{{ i18n.t('common.email') }} *</label>
+          <input id="co-email2" class="input" type="email" [(ngModel)]="form.email" autocomplete="email" />
+        </div>
+        <div>
+          <label class="label" for="co-phone2">{{ i18n.t('common.phone') }}</label>
+          <input id="co-phone2" class="input" type="tel" [(ngModel)]="form.phone" autocomplete="tel" />
+        </div>
+        <div>
+          <label class="label" for="co-subject">{{ i18n.t('contact.subject') }}</label>
+          <select id="co-subject" class="select" [(ngModel)]="form.subject">
+            @for (subject of subjects; track subject) {
+              <option [value]="subject">{{ i18n.t(subject) }}</option>
+            }
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="label" for="co-msg">{{ i18n.t('events.message') }} *</label>
+          <textarea id="co-msg" class="input min-h-36" [(ngModel)]="form.message" [placeholder]="i18n.t('events.messagePlaceholder')"></textarea>
+        </div>
+      </div>
+
+      <label class="mt-4 flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted">
+        <input type="checkbox" class="mt-0.5 h-4 w-4 rounded border-forest/30 accent-forest" [(ngModel)]="form.terms" />
+        <span>{{ i18n.t('login.terms') }}</span>
+      </label>
+
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <p class="text-[10px] text-muted">{{ i18n.t('res.trust') }}</p>
+        <button type="button" class="btn-primary" (click)="submit()">{{ i18n.t('common.send') }}</button>
+      </div>
+    </section>
+  </div>
+</div>

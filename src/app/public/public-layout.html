@@ -1,0 +1,271 @@
+<a
+  href="#contenido"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:rounded-full focus:bg-forest focus:px-5 focus:py-2 focus:text-sm focus:text-cream"
+>
+  {{ i18n.lang() === 'eu' ? 'Edukira joan' : 'Ir al contenido' }}
+</a>
+
+<div class="flex min-h-screen flex-col">
+  <!-- Announcement -->
+  <div class="bg-forest text-cream/85">
+    <div class="container-page flex h-9 items-center justify-between gap-4 text-[11px] tracking-wide">
+      <p class="flex items-center gap-1.5 truncate">
+        <app-icon name="sparkles" class="h-3.5 w-3.5 text-cider" />
+        <span>{{ i18n.t('home.heroNote') }}</span>
+        <span class="hidden text-cream/40 sm:inline">·</span>
+        <span class="hidden text-cream/65 sm:inline">Astigarraga (Gipuzkoa)</span>
+      </p>
+      <a routerLink="/reservas" class="hidden items-center gap-1 font-semibold text-cream hover:text-cider sm:flex">
+        {{ i18n.t('common.reserveNow') }}
+        <app-icon name="arrow-right" class="h-3 w-3" />
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-forest/10 bg-cream/95 backdrop-blur-md">
+    <div class="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <a routerLink="/" class="group flex shrink-0 items-center gap-2.5" (click)="closeMobile()" aria-label="Astigarraga Sagardotegia">
+        <img src="logo.svg" alt="" class="h-11 w-11 rounded-xl shadow-soft transition group-hover:scale-[1.03]" />
+        <span class="leading-none">
+          <span class="block font-display text-[19px] font-semibold tracking-[0.14em] text-forest uppercase">Astigarraga</span>
+          <span class="mt-1 block text-[10px] font-semibold tracking-[0.24em] text-cider-dark uppercase">Sagardotegia · 1928</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-0.5 xl:flex" aria-label="Principal">
+        @for (item of nav; track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="text-forest"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            class="relative rounded-full px-2.5 py-2 text-[12.5px] font-medium whitespace-nowrap text-ink/65 transition hover:bg-forest/5 hover:text-forest"
+          >
+            {{ i18n.t(item.key) }}
+          </a>
+        }
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <div class="hidden items-center rounded-full border border-forest/15 p-0.5 md:flex" role="group" aria-label="Hizkuntza / Idioma">
+          @for (lang of i18n.langs; track lang.code) {
+            <button
+              type="button"
+              class="rounded-full px-2.5 py-1 text-[11px] font-bold transition"
+              [class]="i18n.lang() === lang.code ? 'bg-forest text-cream' : 'text-ink/60 hover:text-forest'"
+              [attr.aria-pressed]="i18n.lang() === lang.code"
+              (click)="setLang(lang.code)"
+            >
+              {{ lang.short }}
+            </button>
+          }
+        </div>
+
+        <a
+          routerLink="/saskia"
+          class="relative rounded-full p-2.5 text-forest transition hover:bg-forest/5"
+          [attr.aria-label]="i18n.t('common.cart')"
+        >
+          <app-icon name="bag" class="h-5 w-5" />
+          @if (cart.count() > 0) {
+            <span class="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-cider px-1 text-[10px] font-bold text-white">
+              {{ cart.count() }}
+            </span>
+          }
+        </a>
+
+        @if (auth.isLoggedIn()) {
+          @if (auth.isAdmin()) {
+            <a
+              routerLink="/admin"
+              class="hidden rounded-full p-2.5 text-forest transition hover:bg-forest/5 sm:block"
+              [attr.aria-label]="i18n.t('nav.admin')"
+            >
+              <app-icon name="dashboard" class="h-5 w-5" />
+            </a>
+          }
+          <button
+            type="button"
+            class="hidden rounded-full p-2.5 text-muted transition hover:bg-forest/5 hover:text-forest sm:block"
+            (click)="logout()"
+            [attr.aria-label]="i18n.t('common.logout')"
+          >
+            <app-icon name="logout" class="h-5 w-5" />
+          </button>
+        } @else {
+          <a routerLink="/login" class="hidden px-2 text-[13px] font-semibold whitespace-nowrap text-forest hover:text-cider-dark sm:block">
+            {{ i18n.t('common.login') }}
+          </a>
+        }
+
+        <a routerLink="/reservas" class="btn-primary btn-sm hidden sm:inline-flex">
+          {{ i18n.t('common.reserve') }}
+        </a>
+
+        <button
+          type="button"
+          class="rounded-full p-2 text-forest transition hover:bg-forest/5 xl:hidden"
+          (click)="toggleMobile()"
+          [attr.aria-expanded]="mobileOpen()"
+          aria-label="Menú"
+        >
+          <app-icon [name]="mobileOpen() ? 'x' : 'menu'" class="h-6 w-6" />
+        </button>
+      </div>
+    </div>
+
+    @if (mobileOpen()) {
+      <div class="border-t border-forest/10 bg-cream xl:hidden">
+        <nav class="container-page grid gap-0.5 py-4" aria-label="Móvil">
+          @for (item of nav; track item.path) {
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="bg-forest/5 text-forest"
+              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              class="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-ink/75"
+              (click)="closeMobile()"
+            >
+              {{ i18n.t(item.key) }}
+              <app-icon name="chevron-right" class="h-4 w-4 text-muted" />
+            </a>
+          }
+        </nav>
+        <div class="container-page flex flex-wrap items-center gap-3 border-t border-forest/10 py-4">
+          <div class="flex items-center rounded-full border border-forest/15 p-0.5">
+            @for (lang of i18n.langs; track lang.code) {
+              <button
+                type="button"
+                class="rounded-full px-3 py-1.5 text-[11px] font-bold"
+                [class]="i18n.lang() === lang.code ? 'bg-forest text-cream' : 'text-ink/60'"
+                (click)="setLang(lang.code)"
+              >
+                {{ lang.short }}
+              </button>
+            }
+          </div>
+          @if (auth.isLoggedIn()) {
+            @if (auth.isAdmin()) {
+              <a routerLink="/admin" class="btn-outline btn-sm" (click)="closeMobile()">{{ i18n.t('nav.admin') }}</a>
+            }
+            <button type="button" class="btn-ghost btn-sm" (click)="logout()">{{ i18n.t('common.logout') }}</button>
+          } @else {
+            <a routerLink="/login" class="btn-outline btn-sm" (click)="closeMobile()">{{ i18n.t('common.login') }}</a>
+          }
+          <a routerLink="/reservas" class="btn-primary btn-sm" (click)="closeMobile()">{{ i18n.t('common.reserve') }}</a>
+        </div>
+      </div>
+    }
+  </header>
+
+  <main id="contenido" class="flex-1">
+    <router-outlet />
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest text-cream/75">
+    <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a routerLink="/" class="flex items-center gap-3">
+          <img src="logo.svg" alt="" class="h-12 w-12 rounded-xl" />
+          <span class="leading-none">
+            <span class="block font-display text-lg font-semibold tracking-[0.14em] text-cream uppercase">Astigarraga</span>
+            <span class="mt-1 block text-[10px] font-semibold tracking-[0.24em] text-cider uppercase">Sagardotegia · 1928</span>
+          </span>
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">
+          {{
+            i18n.lang() === 'eu'
+              ? 'Sagarra, sagardoa eta konpainia ona. Astigarragako sagardotegi familiarra, Donostiatik hamar minutura.'
+              : 'La manzana, la sidra y la buena compañía. Una sidrería familiar en Astigarraga, a diez minutos de Donostia.'
+          }}
+        </p>
+        <div class="mt-5 flex gap-2">
+          <a
+            href="https://wa.me/34688123456"
+            target="_blank"
+            rel="noopener"
+            class="rounded-full border border-cream/20 p-2.5 transition hover:border-cider hover:text-cider"
+            aria-label="WhatsApp"
+          >
+            <app-icon name="whatsapp" class="h-4 w-4" />
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener"
+            class="rounded-full border border-cream/20 p-2.5 transition hover:border-cider hover:text-cider"
+            aria-label="Instagram"
+          >
+            <app-icon name="instagram" class="h-4 w-4" />
+          </a>
+          <a
+            href="mailto:kaixo@sagardotegia.eus"
+            class="rounded-full border border-cream/20 p-2.5 transition hover:border-cider hover:text-cider"
+            aria-label="Email"
+          >
+            <app-icon name="mail" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.2em] text-cider uppercase">{{ i18n.t('nav.home') }}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a routerLink="/reservas" class="transition hover:text-cream">{{ i18n.t('nav.reservations') }}</a></li>
+          <li><a routerLink="/menus" class="transition hover:text-cream">{{ i18n.t('nav.menus') }}</a></li>
+          <li><a routerLink="/tienda" class="transition hover:text-cream">{{ i18n.t('nav.shop') }}</a></li>
+          <li><a routerLink="/eventos" class="transition hover:text-cream">{{ i18n.t('nav.events') }}</a></li>
+          <li><a routerLink="/historia" class="transition hover:text-cream">{{ i18n.t('nav.history') }}</a></li>
+          <li><a routerLink="/contacto" class="transition hover:text-cream">{{ i18n.t('nav.contact') }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.2em] text-cider uppercase">{{ i18n.t('contact.title') }}</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex gap-2.5">
+            <app-icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-cider" />
+            <span>Erribera kalea 14, 20115<br />Astigarraga, Gipuzkoa</span>
+          </li>
+          <li class="flex gap-2.5">
+            <app-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-cider" />
+            <a href="tel:+34688123456" class="hover:text-cream">+34 688 12 34 56</a>
+          </li>
+          <li class="flex gap-2.5">
+            <app-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-cider" />
+            <a href="mailto:kaixo@sagardotegia.eus" class="hover:text-cream">kaixo@sagardotegia.eus</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.2em] text-cider uppercase">{{ i18n.t('contact.hours') }}</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <span class="block text-cream">Osteguna – Igandea</span>
+            <span class="text-cream/55">13:00 · 13:30 · 14:00</span><br />
+            <span class="text-cream/55">20:30 · 21:00 · 21:30</span>
+          </li>
+          <li>
+            <span class="block text-cream">Astelehena – Asteazkena</span>
+            <span class="text-cream/55">{{ i18n.t('contact.byAppointment') }}</span>
+          </li>
+        </ul>
+        <a routerLink="/reservas" class="btn-cider btn-sm mt-5">{{ i18n.t('common.reserve') }}</a>
+      </div>
+    </div>
+
+    <div class="border-t border-cream/10">
+      <div class="container-page flex flex-col gap-3 py-6 text-[11px] text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Sagardotegia Astigarraga · {{ i18n.lang() === 'eu' ? 'Eskubide guztiak erreserbatuta' : 'Todos los derechos reservados' }}</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#" class="hover:text-cream">{{ i18n.lang() === 'eu' ? 'Pribatutasuna' : 'Privacidad' }}</a>
+          <a href="#" class="hover:text-cream">{{ i18n.lang() === 'eu' ? 'Lege-oharra' : 'Aviso legal' }}</a>
+          <a href="#" class="hover:text-cream">Cookies</a>
+          <span class="text-cream/30">·</span>
+          <span>Argazkiak: Wikimedia Commons (CC BY-SA)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
